@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useState } from "react";
 
 const icons = {
   leadership: (
@@ -55,6 +56,12 @@ const journeyGroups = [
   {
     name: "Professional",
     items: [
+      {
+        icon: "award",
+        title: "Tanmay Award",
+        description: "Received the Tanmay Award for professional excellence and contribution.",
+        date: "2022",
+      },
       {
         icon: "event",
         title: "Meet Magento Mumbai",
@@ -198,6 +205,7 @@ function JourneyItem({ item }) {
 
 export default function BeyondCodePage() {
   const reduceMotion = useReducedMotion();
+  const [zoomedImage, setZoomedImage] = useState(null);
 
   return (
     <div className="inner-page section-wrap beyond-page">
@@ -256,6 +264,7 @@ export default function BeyondCodePage() {
       <section className="beyond-section recognition-section" aria-labelledby="recognition-heading">
         <SectionTitle kicker="PROFESSIONAL MILESTONE" title="Professional Recognition" highlight="& Awards" headingId="recognition-heading" />
         <RevealCard className="employee-award-card" index={0}>
+          <span className="employee-award-year" aria-label="Award year 2026">2026</span>
           <div className="employee-award-photo">
             <img
               src="/images/best-employee-award-2026.png"
@@ -291,6 +300,30 @@ export default function BeyondCodePage() {
             </div>
           </div>
         </RevealCard>
+        <RevealCard className="recognition-card tanmay-recognition-card" index={1}>
+          <button
+            type="button"
+            className="tanmay-award-circle"
+            aria-label="Open Tanmay Award photo"
+            onClick={() => setZoomedImage({
+              src: "/images/tanmay-award-2022.png",
+              alt: "Tanmay Award 2022 recognition photo",
+              title: "Tanmay Award · 2022",
+            })}
+          >
+            <img
+              src="/images/tanmay-award-2022.png"
+              alt="Tanmay Award 2022"
+            />
+            <span aria-hidden="true">View</span>
+          </button>
+          <div className="recognition-copy">
+            <p className="beyond-card-kicker">PROFESSIONAL ACHIEVEMENT</p>
+            <h3>Tanmay Award</h3>
+            <p>Recognized for professional excellence, dedication and valuable contribution. Click the circular photo to view the award moment in detail.</p>
+          </div>
+          <span className="recognition-year">2022</span>
+        </RevealCard>
         <RevealCard className="recognition-card" index={0}>
           <span className="recognition-icon"><Icon name="award" /></span>
           <div className="recognition-copy">
@@ -301,6 +334,41 @@ export default function BeyondCodePage() {
           <span className="recognition-year">2024</span>
         </RevealCard>
       </section>
+
+      <AnimatePresence>
+        {zoomedImage && (
+          <motion.div
+            className="award-image-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label={zoomedImage.title}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setZoomedImage(null)}
+          >
+            <motion.div
+              className="award-image-modal-content"
+              initial={reduceMotion ? false : { opacity: 0, scale: 0.72, y: 30 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.82, y: 20 }}
+              transition={{ duration: reduceMotion ? 0 : 0.38, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(event) => event.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="award-image-modal-close"
+                aria-label="Close enlarged photo"
+                onClick={() => setZoomedImage(null)}
+              >
+                ×
+              </button>
+              <img src={zoomedImage.src} alt={zoomedImage.alt} />
+              <p>{zoomedImage.title}</p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <section className="beyond-section" aria-labelledby="academic-heading">
         <SectionTitle
