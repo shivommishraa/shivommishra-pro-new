@@ -75,26 +75,27 @@ const journeyGroups = [
       },
       {
         icon: "leadership",
-        title: "Best Employee of the Year",
-        description: "Honored by Singsys for outstanding contribution, dedication and positive impact.",
-        date: "2026",
-      },
-      {
-        icon: "leadership",
         title: "Leadership Development Training",
         description: "Successfully completed leadership development training at IIM Lucknow.",
         date: "2025",
       },
       {
-        icon: "academic",
-        title: "Red Cross & St John Ambulance Course",
-        description: "Completed a course with Red Cross and St John Ambulance.",
+        icon: "leadership",
+        title: "Best Employee of the Year",
+        description: "Honored by Singsys for outstanding contribution, dedication and positive impact.",
+        date: "2026",
       },
     ],
   },
   {
     name: "Academic & college",
     items: [
+      {
+        icon: "academic",
+        title: "Red Cross & St John Ambulance Course",
+        description: "Completed the course with Red Cross and St John Ambulance.",
+        date: "2013",
+      },
       {
         icon: "academic",
         title: "Topper",
@@ -257,23 +258,35 @@ export default function BeyondCodePage() {
         <RevealCard className="employee-award-card" index={0}>
           <div className="employee-award-photo">
             <img
-              src="/images/best-employee-of-the-year-2026.jpeg"
-              alt="Shiv Om Mishra receiving the Best Employee of the Year 2026 award from Singsys"
+              src="/images/best-employee-award-2026.png"
+              alt="Best Employee of the Year 2026 award trophy presented by Singsys"
             />
             <span className="award-photo-label">Singsys · 2026</span>
+            <div className="award-presentation-badge">
+              <img
+                src="/images/best-employee-presentation-2026.png"
+                alt="Singsys award presentation ceremony"
+              />
+            </div>
           </div>
           <div className="employee-award-copy">
             <p className="beyond-card-kicker">SINGSYS · BEST EMPLOYEE OF THE YEAR 2026</p>
-            <h3>Recognized for Excellence &amp; Impact</h3>
+            <h3>A Milestone of Gratitude, Dedication &amp; Growth</h3>
             <p>
-              Proud to receive the <strong>Best Employee of the Year 2026</strong> award from
-              Singsys, presented by CEO <strong>Mr. Sri Narayan Shukla</strong>.
-              This recognition honors my consistent dedication, outstanding contribution,
-              positive attitude and meaningful impact on the team.
+              Every achievement is a result of blessings, guidance, dedication, and the support
+              of those who believe in us. By the grace of God and the blessings of my parents,
+              I am truly humbled and honoured to receive the <strong>Best Employee of the Year 2026</strong>
+              award at Singsys, presented by CEO <strong>Mr. Sri Narayan Shukla</strong>.
+            </p>
+            <p>
+              This recognition is not just a personal milestone but a reminder to stay grounded,
+              keep learning, work with sincerity, and continue contributing positively. My heartfelt
+              gratitude to my parents, my mentors, the leadership, and the entire Singsys team for
+              being part of this journey.
             </p>
             <div className="award-meta">
-              <span><small>Presented by</small><strong>CEO, Singsys</strong></span>
-              <span><small>Honoree</small><strong>Shiv Om Mishra</strong></span>
+              <span><small>Presented By</small><strong>CEO, Singsys – Mr. Sri Narayan Shukla</strong></span>
+              <span><small>Award Recipient</small><strong>Shiv Om Mishra</strong></span>
               <span><small>Date</small><strong>15 December 2026</strong></span>
             </div>
           </div>
