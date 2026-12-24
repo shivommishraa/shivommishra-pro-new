@@ -24,6 +24,12 @@ const icons = {
       <path d="M7 11.2v5.1c2.8 2.3 7.2 2.3 10 0v-5.1M21 9v6" />
     </>
   ),
+  medical: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v10M7 12h10" />
+    </>
+  ),
   cycle: (
     <>
       <circle cx="6" cy="17" r="3.5" />
@@ -97,7 +103,7 @@ const journeyGroups = [
     name: "Academic & college",
     items: [
       {
-        icon: "academic",
+        icon: "medical",
         title: "Red Cross & St John Ambulance Course",
         description: "Completed a course with Red Cross and St John Ambulance.",
         date: "2013",
