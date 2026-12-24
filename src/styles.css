@@ -531,6 +531,22 @@ h1, h2, h3, p { margin-top: 0; }
 .recognition-copy h3 { margin: 0 0 8px; font: 700 23px var(--display); }
 .recognition-copy > p:last-child { max-width: 650px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
 .recognition-year { margin-left: auto; color: #f0c967; font: 700 clamp(38px, 6vw, 68px)/1 var(--display); letter-spacing: -3px; text-shadow: 0 0 30px #f0c96725; }
+.recognition-section { display: grid; gap: 16px; }
+.recognition-section .beyond-section-title { margin-bottom: 4px; }
+.employee-award-card { display: grid; grid-template-columns: minmax(260px, 0.75fr) 1.25fr; align-items: stretch; overflow: hidden; border: 1px solid #e0c2764f; border-radius: 22px; background: radial-gradient(ellipse at 100% 0, #b6923c1f, transparent 42%), linear-gradient(135deg, #171b29, #111521); box-shadow: 0 24px 60px #0004; }
+.employee-award-photo { position: relative; min-height: 390px; overflow: hidden; border-right: 1px solid #e0c27629; background: #080d18; }
+.employee-award-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; filter: saturate(0.9) contrast(1.04); }
+.employee-award-photo::after { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 65%, #090d18bb 100%); content: ""; pointer-events: none; }
+.award-photo-label { position: absolute; z-index: 2; bottom: 18px; left: 18px; padding: 8px 12px; border: 1px solid #f0c96770; border-radius: 999px; background: #090d18d9; color: #f0c967; font-size: 9px; font-weight: 700; letter-spacing: 1px; }
+.employee-award-copy { display: flex; flex-direction: column; justify-content: center; padding: 42px; }
+.employee-award-copy .beyond-card-kicker { color: #e7c56e; }
+.employee-award-copy h3 { margin: 4px 0 14px; font: 700 clamp(24px, 3vw, 38px)/1.15 var(--display); letter-spacing: -1.3px; }
+.employee-award-copy > p:last-of-type { max-width: 620px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
+.employee-award-copy strong { color: #f1d998; }
+.award-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 28px; }
+.award-meta span { display: flex; min-height: 70px; flex-direction: column; justify-content: center; padding: 12px 14px; border: 1px solid #f0c96720; border-radius: 12px; background: #f0c96708; }
+.award-meta small { margin-bottom: 5px; color: #8795aa; font-size: 8px; letter-spacing: 0.7px; text-transform: uppercase; }
+.award-meta strong { font-size: 10px; line-height: 1.4; }
 .academic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .academic-card { min-height: 230px; }
 .academic-card .beyond-icon { color: #b9a2ff; border-color: #b9a2ff30; background: #b9a2ff0d; }
@@ -563,6 +579,8 @@ h1, h2, h3, p { margin-top: 0; }
   .beyond-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .journey-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .literary-highlights { grid-template-columns: 1fr; }
+  .employee-award-card { grid-template-columns: minmax(220px, 0.8fr) 1.2fr; }
+  .employee-award-copy { padding: 28px; }
 }
 @media (max-width: 700px) {
   .beyond-page { padding-bottom: 40px; }
@@ -580,6 +598,13 @@ h1, h2, h3, p { margin-top: 0; }
   .recognition-copy { flex: 1 1 calc(100% - 72px); }
   .recognition-copy h3 { font-size: 19px; }
   .recognition-year { width: 100%; margin: 0; font-size: 43px; }
+  .employee-award-card { grid-template-columns: 1fr; }
+  .employee-award-photo { min-height: 320px; border-right: 0; border-bottom: 1px solid #e0c27629; }
+  .employee-award-photo img { object-position: 50% 38%; }
+  .employee-award-copy { padding: 24px 20px; }
+  .employee-award-copy h3 { font-size: 25px; }
+  .award-meta { grid-template-columns: 1fr; margin-top: 22px; }
+  .award-meta span { min-height: 58px; }
   .literary-panel { padding: 24px 20px; border-radius: 19px; }
   .literary-heading-row { align-items: flex-start; gap: 13px; }
   .literary-emblem { width: 44px; height: 44px; flex-basis: 44px; border-radius: 13px; }

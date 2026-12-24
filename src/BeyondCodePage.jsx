@@ -75,6 +75,12 @@ const journeyGroups = [
       },
       {
         icon: "leadership",
+        title: "Best Employee of the Year",
+        description: "Honored by Singsys for outstanding contribution, dedication and positive impact.",
+        date: "2026",
+      },
+      {
+        icon: "leadership",
         title: "Leadership Development Training",
         description: "Successfully completed leadership development training at IIM Lucknow.",
         date: "2025",
@@ -248,6 +254,30 @@ export default function BeyondCodePage() {
 
       <section className="beyond-section recognition-section" aria-labelledby="recognition-heading">
         <SectionTitle kicker="PROFESSIONAL MILESTONE" title="Professional Recognition" highlight="& Awards" headingId="recognition-heading" />
+        <RevealCard className="employee-award-card" index={0}>
+          <div className="employee-award-photo">
+            <img
+              src="/images/best-employee-of-the-year-2026.jpeg"
+              alt="Shiv Om Mishra receiving the Best Employee of the Year 2026 award from Singsys"
+            />
+            <span className="award-photo-label">Singsys · 2026</span>
+          </div>
+          <div className="employee-award-copy">
+            <p className="beyond-card-kicker">SINGSYS · BEST EMPLOYEE OF THE YEAR 2026</p>
+            <h3>Recognized for Excellence &amp; Impact</h3>
+            <p>
+              Proud to receive the <strong>Best Employee of the Year 2026</strong> award from
+              Singsys, presented by CEO <strong>Mr. Sri Narayan Shukla</strong>.
+              This recognition honors my consistent dedication, outstanding contribution,
+              positive attitude and meaningful impact on the team.
+            </p>
+            <div className="award-meta">
+              <span><small>Presented by</small><strong>CEO, Singsys</strong></span>
+              <span><small>Honoree</small><strong>Shiv Om Mishra</strong></span>
+              <span><small>Date</small><strong>15 December 2026</strong></span>
+            </div>
+          </div>
+        </RevealCard>
         <RevealCard className="recognition-card" index={0}>
           <span className="recognition-icon"><Icon name="award" /></span>
           <div className="recognition-copy">
