@@ -87,7 +87,7 @@ const spotlightSelector = [
   ".showcase-card",
   ".beyond-card",
   ".education-card",
-  ".journey-group",
+  ".journey-year-card",
   ".project-note",
   ".glass-code",
 ].join(", ");
@@ -655,6 +655,17 @@ function AboutPage() {
           </article>
         </div>
       </section>
+      <Reveal className="about-achievements-cta">
+        <div className="about-achievements-mark" aria-hidden="true">✦</div>
+        <div className="about-achievements-copy">
+          <p className="section-kicker">BEYOND THE CODE</p>
+          <h2>Every milestone has a <span className="gradient-text">story.</span></h2>
+          <p>Explore the awards, experiences and moments of gratitude that have shaped my journey so far.</p>
+        </div>
+        <Link className="button button-primary" to="/beyond-code">
+          Explore my journey <span aria-hidden="true">↗</span>
+        </Link>
+      </Reveal>
       <Callout />
     </PageShell>
   );

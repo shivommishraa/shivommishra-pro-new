@@ -1,5 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 
 const icons = {
   leadership: (
@@ -145,6 +144,14 @@ const journeyGroups = [
   },
 ];
 
+const journeyItems = journeyGroups
+  .flatMap((group) => group.items.map((item) => ({ ...item, category: group.name })))
+  .sort((first, second) => {
+    const firstYear = Number(first.date) || Number.MAX_SAFE_INTEGER;
+    const secondYear = Number(second.date) || Number.MAX_SAFE_INTEGER;
+    return firstYear - secondYear || first.title.localeCompare(second.title);
+  });
+
 function Icon({ name, className = "" }) {
   return (
     <svg
@@ -195,7 +202,7 @@ function JourneyItem({ item }) {
     <li className="journey-entry">
       <span className="journey-entry-icon"><Icon name={item.icon} /></span>
       <div>
-        {item.date && <span className="journey-date">{item.date}</span>}
+        <span className="journey-category">{item.category}</span>
         <h4>{item.title}</h4>
         <p>{item.description}</p>
       </div>
@@ -205,7 +212,7 @@ function JourneyItem({ item }) {
 
 export default function BeyondCodePage() {
   const reduceMotion = useReducedMotion();
-  const [zoomedImage, setZoomedImage] = useState(null);
+  const journeyYears = [...new Set(journeyItems.map((item) => item.date || "Year not specified"))];
 
   return (
     <div className="inner-page section-wrap beyond-page">
@@ -222,181 +229,73 @@ export default function BeyondCodePage() {
         </p>
       </motion.header>
 
-      <section className="beyond-section" aria-labelledby="leadership-heading">
+      <section className="beyond-section journey-section" aria-labelledby="journey-heading">
         <SectionTitle
-          kicker="LEARNING & COMMUNITY"
-          title="Leadership &"
-          highlight="Continuous Learning"
-          description="Professional development, community learning and additional training."
-          headingId="leadership-heading"
+          kicker="MILESTONES & TIMELINE"
+          title="My Journey"
+          highlight="in moments"
+          description="A clear, year-by-year look at the experiences, recognition and achievements that have shaped my journey."
+          headingId="journey-heading"
         />
-        <div className="beyond-card-grid">
-          <RevealCard className="beyond-card community-card" index={0}>
-            <span className="beyond-icon"><Icon name="event" /></span>
-            <p className="beyond-card-kicker">MAGENTO COMMUNITY</p>
-            <h3>Meet Magento Mumbai</h3>
-            <p>Attended Meet Magento Mumbai to engage with the Magento ecosystem and learn about its latest technologies and industry practices.</p>
-            <span className="beyond-card-foot">Meet Magento · 2023</span>
-          </RevealCard>
-          <RevealCard className="beyond-card community-card" index={1}>
-            <span className="beyond-icon"><Icon name="event" /></span>
-            <p className="beyond-card-kicker">MAGENTO COMMUNITY</p>
-            <h3>Meet Magento Ahmedabad</h3>
-            <p>Attended Meet Magento Ahmedabad, Gujarat, to stay connected with Magento trends, development practices and the wider community.</p>
-            <span className="beyond-card-foot">Ahmedabad, Gujarat · 2024</span>
-          </RevealCard>
-          <RevealCard className="beyond-card leadership-card" index={2}>
-            <span className="beyond-icon"><Icon name="leadership" /></span>
-            <p className="beyond-card-kicker">LEADERSHIP DEVELOPMENT</p>
-            <h3>Indian Institute of Management, Lucknow</h3>
-            <p>Successfully completed Leadership Development Training at IIM Lucknow—an important milestone in my professional and leadership development.</p>
-            <span className="beyond-card-foot">IIM Lucknow · 2025</span>
-          </RevealCard>
-          <RevealCard className="beyond-card leadership-card" index={3}>
-            <span className="beyond-icon"><Icon name="academic" /></span>
-            <p className="beyond-card-kicker">ADDITIONAL TRAINING</p>
-            <h3>Red Cross &amp; St John Ambulance</h3>
-            <p>Completed a course with Red Cross and St John Ambulance.</p>
-          </RevealCard>
-        </div>
-      </section>
+        <div className="journey-years">
+          {journeyYears.map((year, yearIndex) => {
+            const items = journeyItems.filter((item) => (item.date || "Year not specified") === year);
+            const featuredAward = year === "2026"
+              ? items.find((item) => item.title === "Best Employee of the Year")
+              : null;
 
-      <section className="beyond-section recognition-section" aria-labelledby="recognition-heading">
-        <SectionTitle kicker="PROFESSIONAL MILESTONE" title="Professional Recognition" highlight="& Awards" headingId="recognition-heading" />
-        <RevealCard className="employee-award-card" index={0}>
-          <span className="employee-award-year" aria-label="Award year 2026">2026</span>
-          <div className="employee-award-photo">
-            <img
-              src="/images/best-employee-award-2026.png"
-              alt="Best Employee of the Year 2026 award trophy presented by Singsys"
-            />
-            <span className="award-photo-label">Singsys · 2026</span>
-            <div className="award-presentation-badge">
-              <img
-                src="/images/best-employee-presentation-2026.png"
-                alt="Singsys award presentation ceremony"
-              />
-            </div>
-          </div>
-          <div className="employee-award-copy">
-            <p className="beyond-card-kicker">SINGSYS · BEST EMPLOYEE OF THE YEAR 2026</p>
-            <h3>A Milestone of Gratitude, Dedication &amp; Growth</h3>
-            <p>
-              Every achievement is a result of blessings, guidance, dedication, and the support
-              of those who believe in us. By the grace of God and the blessings of my parents,
-              I am truly humbled and honoured to receive the <strong>Best Employee of the Year 2026</strong>
-              award at Singsys, presented by CEO <strong>Mr. Sri Narayan Shukla</strong>.
-            </p>
-            <p>
-              This recognition is not just a personal milestone but a reminder to stay grounded,
-              keep learning, work with sincerity, and continue contributing positively. My heartfelt
-              gratitude to my parents, my mentors, the leadership, and the entire Singsys team for
-              being part of this journey.
-            </p>
-            <div className="award-meta">
-              <span><small>Presented By</small><strong>CEO, Singsys – Mr. Sri Narayan Shukla</strong></span>
-              <span><small>Award Recipient</small><strong>Shiv Om Mishra</strong></span>
-              <span><small>Date</small><strong>15 December 2026</strong></span>
-            </div>
-          </div>
-        </RevealCard>
-        <RevealCard className="recognition-card tanmay-recognition-card" index={1}>
-          <button
-            type="button"
-            className="tanmay-award-circle"
-            aria-label="Open Tanmay Award photo"
-            onClick={() => setZoomedImage({
-              src: "/images/tanmay-award-2022.png",
-              alt: "Tanmay Award 2022 recognition photo",
-              title: "Tanmay Award · 2022",
-            })}
-          >
-            <img
-              src="/images/tanmay-award-2022.png"
-              alt="Tanmay Award 2022"
-            />
-            <span aria-hidden="true">View</span>
-          </button>
-          <div className="recognition-copy">
-            <p className="beyond-card-kicker">PROFESSIONAL ACHIEVEMENT</p>
-            <h3>Tanmay Award</h3>
-            <p>Recognized for professional excellence, dedication and valuable contribution. Click the circular photo to view the award moment in detail.</p>
-          </div>
-          <span className="recognition-year">2022</span>
-        </RevealCard>
-        <RevealCard className="recognition-card" index={0}>
-          <span className="recognition-icon"><Icon name="award" /></span>
-          <div className="recognition-copy">
-            <p className="beyond-card-kicker">RECOGNITION FOR DEVELOPMENT EXCELLENCE</p>
-            <h3>Best Developer Award</h3>
-            <p>Received in my working organization for professional contribution and development excellence.</p>
-          </div>
-          <span className="recognition-year">2024</span>
-        </RevealCard>
-      </section>
-
-      <AnimatePresence>
-        {zoomedImage && (
-          <motion.div
-            className="award-image-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-label={zoomedImage.title}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setZoomedImage(null)}
-          >
-            <motion.div
-              className="award-image-modal-content"
-              initial={reduceMotion ? false : { opacity: 0, scale: 0.72, y: 30 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.82, y: 20 }}
-              transition={{ duration: reduceMotion ? 0 : 0.38, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(event) => event.stopPropagation()}
-            >
-              <button
-                type="button"
-                className="award-image-modal-close"
-                aria-label="Close enlarged photo"
-                onClick={() => setZoomedImage(null)}
-              >
-                ×
-              </button>
-              <img src={zoomedImage.src} alt={zoomedImage.alt} />
-              <p>{zoomedImage.title}</p>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <section className="beyond-section" aria-labelledby="academic-heading">
-        <SectionTitle
-          kicker="ACADEMIC & COLLEGE MILESTONES"
-          title="Academic Excellence"
-          highlight="& Achievements"
-          headingId="academic-heading"
-        />
-        <div className="beyond-card-grid academic-grid">
-          <RevealCard className="beyond-card academic-card" index={0}>
-            <span className="beyond-icon"><Icon name="academic" /></span>
-            <p className="beyond-card-kicker">DIPLOMA STUDIES</p>
-            <h3>Topper</h3>
-            <p>Achieved the Topper Award during my Diploma studies.</p>
-            <span className="beyond-card-foot">2019</span>
-          </RevealCard>
-          <RevealCard className="beyond-card academic-card" index={1}>
-            <span className="beyond-icon"><Icon name="cycle" /></span>
-            <p className="beyond-card-kicker">COLLEGE ACHIEVEMENT</p>
-            <h3>First Position — Cycle Race</h3>
-            <p>Secured First Position in a cycle race during college.</p>
-          </RevealCard>
-          <RevealCard className="beyond-card academic-card" index={2}>
-            <span className="beyond-icon"><Icon name="feather" /></span>
-            <p className="beyond-card-kicker">COLLEGE ACHIEVEMENT</p>
-            <h3>Second Position — Poetry Competition</h3>
-            <p>Secured Second Position in a poetry competition during college.</p>
-          </RevealCard>
+            return (
+              <RevealCard className={`journey-year-card${featuredAward ? " journey-year-featured" : ""}`} index={yearIndex} key={year}>
+                <div className="journey-year-heading">
+                  <span>{year === "Year not specified" ? "ADDITIONAL MOMENTS" : "MILESTONE YEAR"}</span>
+                  <h3>{year}</h3>
+                </div>
+                {featuredAward && (
+                  <article className="employee-award-card">
+                    <div className="employee-award-photo">
+                      <img
+                        src="/images/best-employee-award-2026.png"
+                        alt="Best Employee of the Year 2026 award trophy presented by Singsys"
+                      />
+                      <span className="award-photo-label">Singsys · 2026</span>
+                      <div className="award-presentation-badge">
+                        <img
+                          src="/images/best-employee-presentation-2026.png"
+                          alt="Singsys award presentation ceremony"
+                        />
+                      </div>
+                    </div>
+                    <div className="employee-award-copy">
+                      <p className="beyond-card-kicker">SINGSYS · BEST EMPLOYEE OF THE YEAR 2026</p>
+                      <h4>A Milestone of Gratitude, Dedication &amp; Growth</h4>
+                      <p>
+                        Every achievement is a result of blessings, guidance, dedication, and the support
+                        of those who believe in us. By the grace of God and the blessings of my parents,
+                        I am truly humbled and honoured to receive the <strong>Best Employee of the Year 2026</strong>
+                        award at Singsys, presented by CEO <strong>Mr. Sri Narayan Shukla</strong>.
+                      </p>
+                      <p>
+                        This recognition is not just a personal milestone but a reminder to stay grounded,
+                        keep learning, work with sincerity, and continue contributing positively. My heartfelt
+                        gratitude to my parents, my mentors, the leadership, and the entire Singsys team for
+                        being part of this journey.
+                      </p>
+                      <div className="award-meta">
+                        <span><small>Presented By</small><strong>CEO, Singsys – Mr. Sri Narayan Shukla</strong></span>
+                        <span><small>Award Recipient</small><strong>Shiv Om Mishra</strong></span>
+                        <span><small>Date</small><strong>15 December 2026</strong></span>
+                      </div>
+                    </div>
+                  </article>
+                )}
+                <ul className="journey-year-items">
+                  {items
+                    .filter((item) => item !== featuredAward)
+                    .map((item) => <JourneyItem item={item} key={item.title} />)}
+                </ul>
+              </RevealCard>
+            );
+          })}
         </div>
       </section>
 
@@ -412,46 +311,6 @@ export default function BeyondCodePage() {
           <blockquote className="devanagari-quote" lang="hi">
             ईश्वर ने मुझे एक विशेष उपहार दिया है—शब्दों के माध्यम से अपनी भावनाओं को व्यक्त करने की कला। तकनीक मेरी आजीविका और पहचान का हिस्सा है, लेकिन कविता मेरे हृदय की अभिव्यक्ति है। जब भी अवसर मिलता है, मैं अपनी कविताओं के माध्यम से भावनाओं, विचारों और जीवन के अनुभवों को शब्दों में पिरोने का प्रयास करता हूँ।
           </blockquote>
-          <div className="literary-highlights">
-            <div>
-              <Icon name="book" />
-              <span>Poems published in <strong>Sahityanama Magazine</strong></span>
-            </div>
-            <div>
-              <Icon name="pen" />
-              <span>Literary works published in several reputed magazines across India</span>
-            </div>
-            <div>
-              <Icon name="award" />
-              <span><strong>Creator of the Week</strong> — Sahityanama, Mumbai · 2019</span>
-            </div>
-            <div>
-              <Icon name="award" />
-              <span><strong>Puneet Sahitya Pushp Samman</strong> · 2021</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="beyond-section journey-section" aria-labelledby="journey-heading">
-        <SectionTitle
-          kicker="MILESTONES & TIMELINE"
-          title="My Journey"
-          highlight="in moments"
-          description="Professional, academic and literary milestones from my journey."
-          headingId="journey-heading"
-        />
-        <div className="journey-groups">
-          {journeyGroups.map((group, groupIndex) => (
-            <RevealCard className="journey-group" index={groupIndex} key={group.name}>
-              <h3>{group.name}</h3>
-              <ul>
-                {group.items.map((item) => (
-                  <JourneyItem item={item} key={item.title} />
-                ))}
-              </ul>
-            </RevealCard>
-          ))}
         </div>
       </section>
     </div>

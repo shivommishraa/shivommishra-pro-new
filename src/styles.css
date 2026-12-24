@@ -523,19 +523,21 @@ h1, h2, h3, p { margin-top: 0; }
 .beyond-card-foot { display: inline-block; margin-top: 17px; padding-top: 12px; border-top: 1px solid #ffffff13; color: #b7c5d8; font-size: 9px; letter-spacing: 0.5px; }
 .beyond-media-note { display: flex; align-items: center; gap: 9px; margin: 17px 0 0; color: #8795aa; font-size: 10px; }
 .beyond-media-note svg { width: 16px; height: 16px; color: #b28bff; }
-.recognition-card { position: relative; display: flex; align-items: center; gap: 25px; padding: 30px 34px; overflow: hidden; border: 1px solid #cfae633b; border-radius: 20px; background: radial-gradient(ellipse at 100% 0, #9d74241c, transparent 40%), linear-gradient(130deg, #171b29, #111321); box-shadow: 0 20px 50px #0003; }
-.recognition-icon { display: grid; width: 66px; height: 66px; flex: 0 0 66px; place-items: center; border: 1px solid #f0c96753; border-radius: 20px; background: #f0c96712; color: #f0c967; }
-.recognition-icon svg { width: 34px; height: 34px; }
-.recognition-copy { min-width: 0; }
-.recognition-copy .beyond-card-kicker { color: #e7c56e; }
-.recognition-copy h3 { margin: 0 0 8px; font: 700 23px var(--display); }
-.recognition-copy > p:last-child { max-width: 650px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
-.recognition-year { margin-left: auto; color: #f0c967; font: 700 clamp(38px, 6vw, 68px)/1 var(--display); letter-spacing: -3px; text-shadow: 0 0 30px #f0c96725; }
-.recognition-section { display: grid; gap: 16px; }
-.recognition-section .beyond-section-title { margin-bottom: 4px; }
-.employee-award-card { position: relative; display: grid; grid-template-columns: minmax(260px, 0.75fr) 1.25fr; align-items: stretch; overflow: hidden; border: 1px solid #e0c2764f; border-radius: 22px; background: radial-gradient(ellipse at 100% 0, #b6923c1f, transparent 42%), linear-gradient(135deg, #171b29, #111521); box-shadow: 0 24px 60px #0004; }
-.employee-award-year { position: absolute; z-index: 5; top: 18px; right: 18px; display: grid; width: 76px; height: 76px; place-items: center; border: 1px solid #f0c96777; border-radius: 50%; background: linear-gradient(145deg, #171924ef, #0b101bef); color: #f0c967; font: 700 20px var(--display); box-shadow: 0 12px 30px #0007, 0 0 24px #f0c96718; animation: award-year-pulse 2.8s ease-in-out infinite; }
-@keyframes award-year-pulse { 50% { transform: scale(1.07); box-shadow: 0 12px 30px #0007, 0 0 34px #f0c96745; } }
+.journey-years { display: grid; gap: 16px; }
+.journey-year-card { padding: 22px 25px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(145deg, #111b2bd9, #0b1220e8); box-shadow: 0 14px 34px #0002; }
+.journey-year-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; padding-bottom: 13px; border-bottom: 1px solid #ffffff12; }
+.journey-year-heading span { color: #aab8ca; font-size: 8px; font-weight: 700; letter-spacing: 1.2px; }
+.journey-year-heading h3 { margin: 0; color: #f0c967; font: 700 22px var(--display); letter-spacing: -0.5px; }
+.journey-year-featured { border-color: #e0c27645; background: radial-gradient(ellipse at 100% 0, #b6923c14, transparent 42%), linear-gradient(145deg, #141b2a, #0b1220e8); }
+.journey-year-featured .journey-year-heading h3 { font-size: 27px; text-shadow: 0 0 25px #f0c96727; }
+.journey-year-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.journey-entry { display: grid; grid-template-columns: 34px 1fr; gap: 12px; min-width: 0; padding: 15px; border: 1px solid #ffffff12; border-radius: 13px; background: #ffffff05; }
+.journey-entry-icon { display: grid; width: 33px; height: 33px; place-items: center; border: 1px solid #5dff7735; border-radius: 50%; background: #0c1525; color: var(--green); }
+.journey-entry-icon svg { width: 16px; height: 16px; }
+.journey-category { display: block; margin-bottom: 5px; color: #89a0ba; font-size: 8px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; }
+.journey-entry h4 { margin: 0 0 5px; color: #e5ebf5; font: 600 12px/1.5 var(--display); }
+.journey-entry p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+.employee-award-card { display: grid; grid-template-columns: minmax(260px, 0.75fr) 1.25fr; align-items: stretch; overflow: hidden; border: 1px solid #e0c2764f; border-radius: 18px; background: radial-gradient(ellipse at 100% 0, #b6923c1f, transparent 42%), linear-gradient(135deg, #171b29, #111521); box-shadow: 0 24px 60px #0004; }
 .employee-award-photo { position: relative; min-height: 390px; overflow: hidden; border-right: 1px solid #e0c27629; background: #080d18; }
 .employee-award-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; filter: saturate(0.9) contrast(1.04); }
 .employee-award-photo::after { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 65%, #090d18bb 100%); content: ""; pointer-events: none; }
@@ -544,7 +546,7 @@ h1, h2, h3, p { margin-top: 0; }
 .award-presentation-badge img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
 .employee-award-copy { display: flex; flex-direction: column; justify-content: center; padding: 42px; }
 .employee-award-copy .beyond-card-kicker { color: #e7c56e; }
-.employee-award-copy h3 { margin: 4px 0 14px; font: 700 clamp(24px, 3vw, 38px)/1.15 var(--display); letter-spacing: -1.3px; }
+.employee-award-copy h4 { margin: 4px 0 14px; font: 700 clamp(24px, 3vw, 38px)/1.15 var(--display); letter-spacing: -1.3px; }
 .employee-award-copy > p { max-width: 620px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
 .employee-award-copy > p + p { margin-top: 12px; }
 .employee-award-copy strong { color: #f1d998; }
@@ -552,21 +554,6 @@ h1, h2, h3, p { margin-top: 0; }
 .award-meta span { display: flex; min-height: 70px; flex-direction: column; justify-content: center; padding: 12px 14px; border: 1px solid #f0c96720; border-radius: 12px; background: #f0c96708; }
 .award-meta small { margin-bottom: 5px; color: #8795aa; font-size: 8px; letter-spacing: 0.7px; text-transform: uppercase; }
 .award-meta strong { font-size: 10px; line-height: 1.4; }
-.tanmay-recognition-card { background: radial-gradient(ellipse at 8% 50%, #b6923c1f, transparent 28%), linear-gradient(130deg, #171b29, #111321); }
-.tanmay-award-circle { position: relative; width: 90px; height: 90px; flex: 0 0 90px; overflow: hidden; padding: 0; border: 4px solid #f0c967; border-radius: 50%; background: #090d18; cursor: zoom-in; box-shadow: 0 12px 28px #0007, 0 0 0 5px #090d18cc; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s, box-shadow 0.35s; }
-.tanmay-award-circle img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
-.tanmay-award-circle span { position: absolute; right: 0; bottom: 0; left: 0; padding: 5px 0 7px; background: #090d18dd; color: #f0c967; font-size: 8px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; transform: translateY(100%); transition: transform 0.25s; }
-.tanmay-award-circle:hover { transform: scale(1.08) rotate(-2deg); border-color: #ffe39a; box-shadow: 0 16px 36px #0008, 0 0 28px #f0c96738; }
-.tanmay-award-circle:hover img { transform: scale(1.12); }
-.tanmay-award-circle:hover span { transform: translateY(0); }
-.award-image-modal { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; padding: 24px; background: #03050bd9; backdrop-filter: blur(14px); }
-.award-image-modal-content { position: relative; width: min(680px, 92vw); max-height: 88vh; padding: 14px; border: 1px solid #f0c96755; border-radius: 22px; background: #111827; box-shadow: 0 30px 100px #000b, 0 0 60px #f0c96718; }
-.award-image-modal-content img { display: block; width: 100%; max-height: 72vh; object-fit: contain; border-radius: 14px; }
-.award-image-modal-content p { margin: 12px 4px 2px; color: #f0c967; font: 700 11px var(--display); letter-spacing: 1px; text-align: center; }
-.award-image-modal-close { position: absolute; z-index: 2; top: -14px; right: -14px; display: grid; width: 42px; height: 42px; place-items: center; padding: 0 0 4px; border: 1px solid #f0c96770; border-radius: 50%; background: #111827; color: #fff; cursor: pointer; font-size: 28px; line-height: 1; box-shadow: 0 10px 24px #0008; }
-.academic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.academic-card { min-height: 230px; }
-.academic-card .beyond-icon { color: #b9a2ff; border-color: #b9a2ff30; background: #b9a2ff0d; }
 .literary-panel { position: relative; padding: clamp(25px, 5vw, 54px); overflow: hidden; border: 1px solid #d6bd8b2b; border-radius: 24px; background: radial-gradient(ellipse at 95% 0, #9f7b3b20, transparent 35%), linear-gradient(135deg, #171824, #211d2b 62%, #191923); box-shadow: 0 22px 60px #0004; }
 .literary-panel::after { position: absolute; right: -80px; bottom: -110px; width: 280px; height: 280px; border: 1px solid #d6bd8b14; border-radius: 50%; box-shadow: 0 0 0 28px #d6bd8b08, 0 0 0 58px #d6bd8b05; content: ""; pointer-events: none; }
 .literary-heading-row { position: relative; z-index: 1; display: flex; align-items: center; gap: 19px; }
@@ -575,27 +562,8 @@ h1, h2, h3, p { margin-top: 0; }
 .literary-kicker { margin: 0 0 8px; color: #ddc28e; font-size: 9px; font-weight: 700; letter-spacing: 1.6px; }
 .literary-heading-row h2 { margin: 0; color: #f4ead8; font: 600 clamp(23px, 3vw, 34px)/1.3 var(--display); letter-spacing: -0.8px; }
 .devanagari-quote { position: relative; z-index: 1; max-width: 930px; margin: 32px 0; padding: 3px 0 3px 22px; border-left: 2px solid #d6bd8b91; color: #eee5d7; font: 400 clamp(16px, 1.8vw, 20px)/2 "Noto Sans Devanagari", "Nirmala UI", sans-serif; }
-.literary-highlights { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.literary-highlights > div { display: flex; align-items: flex-start; gap: 10px; min-height: 78px; padding: 14px; border: 1px solid #ffffff12; border-radius: 13px; background: #ffffff07; color: #d8d0c4; font-size: 10px; line-height: 1.7; }
-.literary-highlights svg { width: 17px; height: 17px; flex: 0 0 17px; margin-top: 1px; color: #ddc28e; }
-.literary-highlights strong { color: #f3dfb2; font-weight: 600; }
-.journey-section .beyond-section-title { margin-bottom: 18px; }
-.journey-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.journey-group { padding: 22px; border: 1px solid var(--line); border-radius: 17px; background: linear-gradient(145deg, #111b2bd9, #0b1220e8); }
-.journey-group > h3 { margin: 0 0 19px; color: #e7edf7; font: 600 15px var(--display); }
-.journey-group ul { position: relative; display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
-.journey-group ul::before { position: absolute; top: 12px; bottom: 12px; left: 15px; width: 1px; background: linear-gradient(var(--green), #9a63ff55); content: ""; }
-.journey-entry { position: relative; display: grid; grid-template-columns: 31px 1fr; gap: 12px; }
-.journey-entry-icon { position: relative; z-index: 1; display: grid; width: 31px; height: 31px; place-items: center; border: 1px solid #5dff7735; border-radius: 50%; background: #0c1525; color: var(--green); }
-.journey-entry-icon svg { width: 16px; height: 16px; }
-.journey-entry h4 { margin: 1px 0 5px; color: #e5ebf5; font: 600 11px/1.5 var(--display); }
-.journey-entry p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
-.journey-date { display: inline-block; margin-bottom: 4px; color: #f0c967; font: 700 10px var(--display); }
-
 @media (max-width: 900px) {
   .beyond-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .journey-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .literary-highlights { grid-template-columns: 1fr; }
   .employee-award-card { grid-template-columns: minmax(220px, 0.8fr) 1.2fr; }
   .employee-award-copy { padding: 28px; }
 }
@@ -607,22 +575,16 @@ h1, h2, h3, p { margin-top: 0; }
   .beyond-section { margin-bottom: 50px; }
   .beyond-section-title { align-items: flex-start; flex-direction: column; gap: 10px; margin-bottom: 18px; }
   .beyond-section-title h2 { font-size: 27px; }
-  .beyond-card-grid, .academic-grid, .journey-groups { grid-template-columns: 1fr; }
+  .beyond-card-grid { grid-template-columns: 1fr; }
   .beyond-card { min-height: 0; padding: 21px; }
-  .recognition-card { align-items: flex-start; flex-wrap: wrap; gap: 16px; padding: 22px; }
-  .recognition-icon { width: 52px; height: 52px; flex-basis: 52px; border-radius: 15px; }
-  .recognition-icon svg { width: 28px; height: 28px; }
-  .recognition-copy { flex: 1 1 calc(100% - 72px); }
-  .recognition-copy h3 { font-size: 19px; }
-  .recognition-year { width: 100%; margin: 0; font-size: 43px; }
-  .employee-award-year { top: 12px; right: 12px; width: 62px; height: 62px; font-size: 16px; }
-  .tanmay-award-circle { width: 76px; height: 76px; flex-basis: 76px; }
+  .journey-year-card { padding: 18px; }
+  .journey-year-items { grid-template-columns: 1fr; }
   .employee-award-card { grid-template-columns: 1fr; }
   .employee-award-photo { min-height: 320px; border-right: 0; border-bottom: 1px solid #e0c27629; }
   .employee-award-photo img { object-position: 50% 38%; }
   .award-presentation-badge { right: 14px; bottom: 14px; width: 78px; height: 78px; }
   .employee-award-copy { padding: 24px 20px; }
-  .employee-award-copy h3 { font-size: 25px; }
+  .employee-award-copy h4 { font-size: 25px; }
   .award-meta { grid-template-columns: 1fr; margin-top: 22px; }
   .award-meta span { min-height: 58px; }
   .literary-panel { padding: 24px 20px; border-radius: 19px; }
@@ -632,7 +594,6 @@ h1, h2, h3, p { margin-top: 0; }
   .literary-kicker { font-size: 8px; letter-spacing: 1px; }
   .literary-heading-row h2 { font-size: 22px; }
   .devanagari-quote { margin: 23px 0; padding-left: 15px; font-size: 16px; line-height: 1.9; }
-  .journey-group { padding: 20px; }
 }
 
 /* ============================================================
@@ -802,8 +763,8 @@ html { scrollbar-color: #2a3a52 var(--bg); scrollbar-width: thin; }
 .stat small { display: block; margin-top: 4px; color: #7d8ca3; font-size: 10px; }
 
 /* Cursor-tracking glow on cards */
-.skill-card, .project-card, .showcase-card, .beyond-card, .education-card, .journey-group, .project-note, .glass-code { position: relative; }
-.skill-card::after, .project-card::after, .showcase-card::after, .beyond-card::after, .education-card::after, .journey-group::after, .project-note::after, .glass-code::after {
+.skill-card, .project-card, .showcase-card, .beyond-card, .education-card, .journey-year-card, .project-note, .glass-code { position: relative; }
+.skill-card::after, .project-card::after, .showcase-card::after, .beyond-card::after, .education-card::after, .journey-year-card::after, .project-note::after, .glass-code::after {
   position: absolute;
   z-index: 1;
   inset: 0;
@@ -815,7 +776,7 @@ html { scrollbar-color: #2a3a52 var(--bg); scrollbar-width: thin; }
   transition: opacity 0.35s;
 }
 .skill-card:hover::after, .project-card:hover::after, .showcase-card:hover::after, .beyond-card:hover::after,
-.education-card:hover::after, .journey-group:hover::after, .project-note:hover::after, .glass-code:hover::after { opacity: 1; }
+.education-card:hover::after, .journey-year-card:hover::after, .project-note:hover::after, .glass-code:hover::after { opacity: 1; }
 
 /* Button light sweep */
 .button { position: relative; overflow: hidden; }
@@ -922,12 +883,10 @@ html { scrollbar-color: #2a3a52 var(--bg); scrollbar-width: thin; }
 .education-card:hover { transform: translateY(-4px); border-color: #5dff7755; box-shadow: 0 16px 38px #0005; }
 .beyond-icon { transition: transform 0.3s, border-color 0.3s; }
 .beyond-card:hover .beyond-icon { transform: translateY(-2px) scale(1.05); border-color: #5dff7766; }
-.recognition-card { transition: border-color 0.35s, box-shadow 0.35s; }
-.recognition-card:hover { border-color: #f0c96770; box-shadow: 0 24px 60px #0004, 0 0 34px #f0c96714; }
-.journey-group > h3 { display: flex; align-items: center; gap: 10px; }
-.journey-group > h3::before { width: 3px; height: 15px; border-radius: 2px; background: linear-gradient(var(--green), #9a63ff); content: ""; }
-.journey-entry { border-radius: 10px; transition: background 0.25s; }
-.journey-entry:hover { background: #ffffff06; }
+.journey-year-card { transition: border-color 0.3s, box-shadow 0.3s; }
+.journey-year-card:hover { border-color: #5dff7740; box-shadow: 0 20px 44px #0004; }
+.journey-entry { border-radius: 13px; transition: border-color 0.25s, background 0.25s; }
+.journey-entry:hover { border-color: #5dff7738; background: #ffffff09; }
 .timeline-dot::after {
   position: absolute;
   inset: -4px;
@@ -1053,9 +1012,21 @@ html { scrollbar-color: #2a3a52 var(--bg); scrollbar-width: thin; }
 .about-actions .text-link { margin: 0; }
 .resume-download { min-height: 42px; padding: 9px 17px; font-size: 11.5px; gap: 8px; }
 .resume-download span { font-size: 13px; }
+.about-achievements-cta { position: relative; display: flex; align-items: center; gap: 22px; margin: 0 0 48px; padding: 28px 32px; overflow: hidden; border: 1px solid #c5a45b45; border-radius: 20px; background: radial-gradient(ellipse at 0 50%, #b6923c1c, transparent 38%), linear-gradient(120deg, #151b2a, #101522); box-shadow: 0 18px 50px #0003; }
+.about-achievements-cta::after { position: absolute; top: -65px; right: 12%; width: 190px; height: 190px; border: 1px solid #f0c96714; border-radius: 50%; box-shadow: 0 0 0 24px #f0c96708, 0 0 0 48px #f0c96705; content: ""; pointer-events: none; }
+.about-achievements-mark { display: grid; width: 54px; height: 54px; flex: 0 0 54px; place-items: center; border: 1px solid #f0c96755; border-radius: 16px; background: #f0c96710; color: #f0c967; font-size: 25px; }
+.about-achievements-copy { position: relative; z-index: 1; flex: 1; }
+.about-achievements-copy .section-kicker { margin: 0 0 7px; color: #e7c56e; font-size: 9px; font-weight: 700; letter-spacing: 1.2px; }
+.about-achievements-copy h2 { margin: 0 0 7px; font: 700 clamp(20px, 3vw, 28px)/1.2 var(--display); letter-spacing: -0.7px; }
+.about-achievements-copy > p:last-child { max-width: 590px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.about-achievements-cta .button { position: relative; z-index: 1; flex: 0 0 auto; }
 @media (max-width: 700px) {
   .about-actions { gap: 12px; }
   .resume-download { width: 100%; }
+  .about-achievements-cta { align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 36px; padding: 22px; }
+  .about-achievements-mark { width: 46px; height: 46px; flex-basis: 46px; }
+  .about-achievements-copy { flex: 1 1 calc(100% - 62px); }
+  .about-achievements-cta .button { width: 100%; }
 }
 
 /* Resume document — screen par hidden, sirf print / Save as PDF me chapta hai */
