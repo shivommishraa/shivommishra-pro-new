@@ -523,13 +523,16 @@ h1, h2, h3, p { margin-top: 0; }
 .beyond-card-foot { display: inline-block; margin-top: 17px; padding-top: 12px; border-top: 1px solid #ffffff13; color: #b7c5d8; font-size: 9px; letter-spacing: 0.5px; }
 .beyond-media-note { display: flex; align-items: center; gap: 9px; margin: 17px 0 0; color: #8795aa; font-size: 10px; }
 .beyond-media-note svg { width: 16px; height: 16px; color: #b28bff; }
-.journey-years { display: grid; gap: 15px; }
+.journey-years { position: relative; display: grid; gap: 15px; padding-left: 28px; }
+.journey-years::before { position: absolute; top: 22px; bottom: 22px; left: 8px; width: 2px; border-radius: 2px; background: linear-gradient(180deg, #5dff7770, #f0c967a0 55%, #9a63ff70); content: ""; }
 .journey-year-card { padding: 22px 25px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(145deg, #111b2bf2, #0b1220ed); box-shadow: 0 14px 34px #0002; }
+.journey-year-card::before { position: absolute; top: 29px; left: -25px; width: 12px; height: 12px; border: 2px solid #f0c967; border-radius: 50%; background: #101827; box-shadow: 0 0 0 5px #f0c96714, 0 0 18px #f0c96755; content: ""; }
 .journey-year-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 17px; padding-bottom: 13px; border-bottom: 1px solid #ffffff12; }
 .journey-year-heading span { color: #aab8ca; font-size: 8px; font-weight: 700; letter-spacing: 1.2px; }
 .journey-year-heading h3 { display: grid; min-width: 72px; min-height: 38px; place-items: center; margin: 0; padding: 0 13px; border: 1px solid #f0c96755; border-radius: 11px; background: linear-gradient(145deg, #f0c96718, #f0c96708); color: #f6d77f; font: 700 19px var(--display); letter-spacing: -0.5px; }
 .journey-year-featured { border-color: #e0c27655; background: radial-gradient(ellipse at 100% 0, #b6923c14, transparent 42%), linear-gradient(145deg, #141b2a, #0b1220e8); }
 .journey-year-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin: 0; padding: 0; list-style: none; }
+.journey-year-items > :only-child { grid-column: 1 / -1; }
 .journey-category { display: block; margin: 0 0 5px; color: #a4b3c8; font-size: 8px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase; }
 .journey-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 15px; }
 .journey-group { min-width: 0; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(145deg, #121d30f2, #0b1220ed); box-shadow: 0 16px 38px #0003; }
@@ -598,6 +601,7 @@ h1, h2, h3, p { margin-top: 0; }
   .beyond-card { min-height: 0; padding: 21px; }
   .journey-year-card { padding: 18px; }
   .journey-year-items { grid-template-columns: 1fr; }
+  .journey-year-card::before { left: -22px; }
   .journey-groups { grid-template-columns: 1fr; }
   .journey-group { padding: 19px; }
   .journey-award-label { top: 13px; right: 12px; }
