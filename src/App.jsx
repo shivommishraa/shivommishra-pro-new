@@ -52,10 +52,10 @@ const careerPath = [
 ];
 
 const roles = [
-  "Software Development & Technology",
+  "E-commerce & Web Development",
   "Technical Leader",
   "Magento & Laravel Developer",
-  "Building digital products",
+  "PHP & Backend Development",
 ];
 
 const marqueeItems = [
@@ -266,7 +266,7 @@ function Footer() {
   return (
     <footer className="footer section-wrap">
       <Brand />
-      <p>Designed &amp; built with curiosity. © {new Date().getFullYear()} Shiv Om Mishra.</p>
+      <p>Portfolio of Shiv Om Mishra. © {new Date().getFullYear()}.</p>
       <button
         type="button"
         className={`back-top${showBackTop ? " is-visible" : ""}`}
@@ -476,19 +476,19 @@ function HomePage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
-          <p className="eyebrow"><span className="status-dot" /> TECHNOLOGY · INNOVATION · LEADERSHIP</p>
+          <p className="eyebrow"><span className="status-dot" /> WEB DEVELOPMENT · E-COMMERCE · TECHNICAL LEADERSHIP</p>
           <p className="hello">Hello, I&apos;m <span className="wave" aria-hidden="true">👋</span></p>
           <h1>Shiv Om <span className="gradient-text">Mishra</span></h1>
           <h2 className="role-line">
-            <span className="sr-only">Shiv Om Mishra — Sr. Software Engineer &amp; Technical Leader</span>
+            <span className="sr-only">Shiv Om Mishra — Technical Leader in web and e-commerce development</span>
             <RotatingRole />
           </h2>
           <p className="hero-description">
-            I bring experience across web development, software engineering and
-            technical leadership, with a focus on e-commerce and web applications.
+            I work on e-commerce stores and web applications, with experience in
+            Magento, Laravel, PHP and mobile development. I now lead technical delivery.
           </p>
           <div className="hero-actions">
-            <Link className="button button-primary" to="/projects">Explore my work <span>↗</span></Link>
+            <Link className="button button-primary" to="/projects">View projects <span>↗</span></Link>
             <Link className="button button-outline" to="/contact">Contact me</Link>
             <a className="hero-email-link" href={`mailto:${emailAddress}`} aria-label={`Email ${emailAddress}`}>
               <span className="hero-email-icon" aria-hidden="true">✉</span>
@@ -508,15 +508,14 @@ function HomePage() {
 
       <Reveal className="about panel section-wrap">
         <div className="about-text">
-          <p className="section-kicker">01 / A LITTLE ABOUT ME</p>
-          <h2>Turning ideas into<br /><span className="gradient-text">digital reality.</span></h2>
+          <p className="section-kicker">01 / ABOUT ME</p>
+          <h2>E-commerce &amp; web<br /><span className="gradient-text">development.</span></h2>
           <p>
-            I&apos;m Shiv Om Mishra, a Sr. Software Engineer and Technical Leader.
-            My career has progressed through web development and software
-            engineering roles, and I focus on practical e-commerce and web
-            application work.
+            I&apos;m Shiv Om Mishra, a Technical Leader with a hands-on background in
+            web development. I started as a Trainee Web Developer and have worked
+            across software engineering roles, mainly on e-commerce and web applications.
           </p>
-          <p>My project experience includes Magento, Laravel, CodeIgniter and mobile application development.</p>
+          <p>My work includes Magento, Laravel, CodeIgniter and mobile applications.</p>
           <div className="about-actions">
             <Link className="text-link" to="/about">More about me <span>→</span></Link>
             <button className="button button-outline resume-download" type="button" onClick={() => window.print()}>
@@ -532,7 +531,7 @@ function HomePage() {
           kicker="02 / WHAT I WORK WITH"
           title="Technical"
           highlight="toolkit."
-          description="Tools and technologies I use to bring products to life."
+          description="Languages, frameworks and platforms I use in my day-to-day work."
         />
         <SkillGrid limit={4} />
         <Link className="text-link section-more" to="/about">Explore all skills <span>→</span></Link>
@@ -543,7 +542,7 @@ function HomePage() {
           kicker="03 / SELECTED WORK"
           title="Featured"
           highlight="projects."
-          description="Selected e-commerce implementations across Magento, Laravel and CodeIgniter."
+          description="A selection of e-commerce and web projects built with Magento, Laravel and CodeIgniter."
         />
         <div className="project-grid">
           {projects.map((project, index) => <ProjectCard key={project.name} project={project} index={index} />)}
@@ -563,9 +562,9 @@ function CodeWindow() {
         <div className="window-dots"><i /><i /><i /></div>
         <pre><span className="code-purple">const</span> developer = {"{"}
 {"\n"}  name: <span className="code-green">&quot;Shiv Om Mishra&quot;</span>,
-{"\n"}  focus: <span className="code-green">&quot;Web Development&quot;</span>,
-{"\n"}  passion: <span className="code-green">&quot;Building solutions&quot;</span>,
-{"\n"}  mindset: <span className="code-green">&quot;Always learning&quot;</span>
+{"\n"}  focus: <span className="code-green">&quot;E-commerce &amp; Web Apps&quot;</span>,
+{"\n"}  stack: <span className="code-green">&quot;Magento · Laravel · PHP&quot;</span>,
+{"\n"}  approach: <span className="code-green">&quot;Build, improve, maintain&quot;</span>
 {"\n"}{"};"}</pre>
         <div className="code-glow" />
       </div>
@@ -580,32 +579,32 @@ function AboutPage() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <PageShell kicker="A LITTLE ABOUT ME" title="Curious by nature." highlight="Developer by choice.">
+    <PageShell kicker="ABOUT SHIV OM MISHRA" title="From web developer" highlight="to technical leader.">
       <Reveal className="about panel about-page-card">
         <div className="about-text">
           <p className="section-kicker">MY APPROACH</p>
-          <h2>Building useful things,<br /><span className="gradient-text">one detail at a time.</span></h2>
+          <h2>Hands-on web work.<br /><span className="gradient-text">Technical leadership.</span></h2>
           <p>
-            I&apos;m Shiv Om Mishra, a Sr. Software Engineer and Technical Leader.
-            My career path began as a Trainee Web Developer, progressing through
-            Web Developer and Software Engineer to Sr. Software Engineer (Senior
-            Software Engineer), and now to my current role as Technical Leader.
-            My project work spans e-commerce, web platforms and mobile applications.
+            I&apos;m Shiv Om Mishra, a Technical Leader with a background in web
+            development and software engineering. I began as a Trainee Web
+            Developer, then worked as a Web Developer, Software Engineer and
+            Senior Software Engineer before moving into technical leadership.
           </p>
           <p>
-            I have been working as a Technical Leader since September 2026.
+            Since September 2026, I have led technical delivery. My work spans
+            e-commerce, web applications and mobile projects.
           </p>
         </div>
         <CodeWindow />
       </Reveal>
       <section className="section-block">
-        <SectionHeading kicker="01 / MY TOOLKIT" title="Tools for" highlight="building." description="A practical mix of technologies for turning ideas into working products." />
+        <SectionHeading kicker="01 / MY TOOLKIT" title="Tools I" highlight="work with." description="Technologies I have used across e-commerce, web and mobile projects." />
         <SkillGrid />
       </section>
       <Reveal className="journey panel">
         <div>
-          <p className="section-kicker">02 / THE JOURNEY</p>
-          <h2>Experience &amp; <span className="gradient-text">growth.</span></h2>
+          <p className="section-kicker">02 / CAREER</p>
+          <h2>My career <span className="gradient-text">so far.</span></h2>
         </div>
         <motion.div
           className="timeline"
@@ -639,7 +638,7 @@ function AboutPage() {
           kicker="03 / EDUCATION"
           title="Academic"
           highlight="background."
-          description="Education in information technology and computer science."
+          description="My qualifications in information technology and computer science."
         />
         <div className="education-grid">
           <article className="education-card">
@@ -660,8 +659,8 @@ function AboutPage() {
         <div className="about-achievements-mark" aria-hidden="true">✦</div>
         <div className="about-achievements-copy">
           <p className="section-kicker">BEYOND THE CODE</p>
-          <h2>Every milestone has a <span className="gradient-text">story.</span></h2>
-          <p>Explore the awards, experiences and moments of gratitude that have shaped my journey so far.</p>
+          <h2>See my work <span className="gradient-text">outside the day job.</span></h2>
+          <p>Browse my awards, community events, college achievements and literary work.</p>
         </div>
         <Link className="button button-primary" to="/beyond-code">
           Explore my journey <span aria-hidden="true">↗</span>
@@ -691,13 +690,13 @@ function ContactPage() {
   }
 
   return (
-    <PageShell kicker="LET'S MAKE SOMETHING GOOD" title="Have a project in" highlight="mind?">
+    <PageShell kicker="CONTACT" title="Have a project" highlight="to discuss?">
       <div className="contact-layout">
         <Reveal className="contact-copy panel">
           <span className="contact-sparkle" aria-hidden="true">✦</span>
           <p className="section-kicker">GET IN TOUCH</p>
-          <h2>Good things start with a <span className="gradient-text">hello.</span></h2>
-          <p>Tell me a little about what you&apos;re working on. I&apos;d love to hear about your idea and explore how we can build something great together.</p>
+          <h2>Tell me what you&apos;re <span className="gradient-text">working on.</span></h2>
+          <p>Share what you need help with. I can discuss the scope, technical options and next steps.</p>
           <a className="contact-email" href={`mailto:${emailAddress}`}>{emailAddress}<span>↗</span></a>
           <a className="contact-email" href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener noreferrer">WhatsApp · {phoneNumber}<span>↗</span></a>
           <a className="contact-email" href={`tel:${phoneDigits}`}>Call · {phoneNumber}<span>↗</span></a>
@@ -708,9 +707,9 @@ function ContactPage() {
             <input id="name" name="name" type="text" placeholder="How should I call you?" required />
             <label htmlFor="email">Email address</label>
             <input id="email" name="email" type="email" placeholder="you@example.com" required />
-            <label htmlFor="message">Tell me about your project</label>
-            <textarea id="message" name="message" rows="5" placeholder="A few details about your idea..." required />
-            <button className="button button-primary" type="submit">Send a message <span>↗</span></button>
+            <label htmlFor="message">What do you need help with?</label>
+            <textarea id="message" name="message" rows="5" placeholder="Project goals, requirements or questions..." required />
+            <button className="button button-primary" type="submit">Continue to WhatsApp <span>↗</span></button>
             {whatsappUrl && (
               <p className="form-note" role="status">
                 WhatsApp has your message ready for {phoneNumber}. Review it and press Send to deliver.
@@ -740,9 +739,9 @@ function Callout() {
   return (
     <Reveal className="contact panel section-wrap">
       <div>
-        <p className="section-kicker">HAVE A PROJECT IN MIND?</p>
-        <h2>Let&apos;s build something <span className="gradient-text">great.</span></h2>
-        <p>Have an idea? Let&apos;s talk about what we can create together.</p>
+        <p className="section-kicker">WORKING ON A PROJECT?</p>
+        <h2>Let&apos;s discuss the <span className="gradient-text">requirements.</span></h2>
+        <p>Tell me what you are building and where you need support.</p>
       </div>
       <Link className="button button-primary" to="/contact">Say hello <span>↗</span></Link>
     </Reveal>
@@ -752,23 +751,23 @@ function Callout() {
 const routeSeo = {
   "/": {
     title: "Shiv Om Mishra — Sr. Software Engineer & Technical Leader",
-    description: "Shiv Om Mishra (Shivom Mishra) — Sr. Software Engineer and Technical Leader. Portfolio of e-commerce and web application work in Magento, Laravel, PHP and React. Phone: 8953000895.",
+    description: "Portfolio of Shiv Om Mishra, Technical Leader with experience in e-commerce, web applications, Magento, Laravel, PHP and mobile development.",
   },
   "/about": {
     title: "About Shiv Om Mishra — Sr. Software Engineer & Technical Leader",
-    description: "Shiv Om Mishra (Shivom Mishra) is a Sr. Software Engineer and Technical Leader, with a career path from trainee web developer to senior software engineer, working across Magento, Laravel, CodeIgniter and mobile apps.",
+    description: "Read about Shiv Om Mishra's progression from Trainee Web Developer to Technical Leader and his work across e-commerce, web and mobile projects.",
   },
   "/projects": {
-    title: "Projects by Shiv Om Mishra (Shivom Mishra) — Magento, Laravel, React",
-    description: "Selected projects by Shiv Om Mishra (Shivom Mishra): e-commerce builds and web applications in Magento 2, Laravel, CodeIgniter, PHP, React.js and Flutter.",
+    title: "Projects by Shiv Om Mishra (Shiv Om Mishra) — Magento, Laravel, React",
+    description: "E-commerce, web and mobile projects by Shiv Om Mishra, including Magento, Laravel, CodeIgniter, Flutter and Fujifilm regional websites.",
   },
   "/beyond-code": {
-    title: "Beyond Code — Shiv Om Mishra (Shivom Mishra)",
-    description: "Achievements, writing and interests of Shiv Om Mishra (Shivom Mishra) beyond software development.",
+    title: "Work, Awards & Writing — Shiv Om Mishra",
+    description: "Professional awards, college achievements, community events and literary work by Shiv Om Mishra.",
   },
   "/contact": {
-    title: "Contact Shiv Om Mishra (Shivom Mishra) — 8953000895",
-    description: "Get in touch with Shiv Om Mishra (Shivom Mishra) for e-commerce and web application work. Phone or WhatsApp: 8953000895. Email: shivommishraa@gmail.com.",
+    title: "Contact Shiv Om Mishra (Shiv Om Mishra) — 8953000895",
+    description: "Get in touch with Shiv Om Mishra (Shiv Om Mishra) for e-commerce and web application work. Phone or WhatsApp: 8953000895. Email: shivommishraa@gmail.com.",
   },
 };
 

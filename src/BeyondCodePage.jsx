@@ -58,7 +58,7 @@ const journeyGroups = [
       {
         icon: "award",
         title: "Tanmay Award",
-        description: "Received the Tanmay Award for professional excellence and contribution.",
+        description: "Received the Tanmay Award for my work and contribution.",
         date: "2022",
       },
       {
@@ -76,19 +76,19 @@ const journeyGroups = [
       {
         icon: "award",
         title: "Best Developer Award",
-        description: "Received the award in my working organization for professional contribution and development excellence.",
+        description: "Recognized for my work as a developer.",
         date: "2024",
       },
       {
         icon: "leadership",
         title: "Leadership Development Training",
-        description: "Successfully completed leadership development training at IIM Lucknow.",
+        description: "Completed leadership development training at IIM Lucknow.",
         date: "2025",
       },
       {
         icon: "award",
         title: "Best Employee of the Year",
-        description: "Honored by Singsys for outstanding contribution, dedication and positive impact.",
+        description: "Named Singsys Best Employee of the Year; the award was presented by CEO Sri Narayan Shukla.",
         date: "2026",
       },
     ],
@@ -99,24 +99,24 @@ const journeyGroups = [
       {
         icon: "academic",
         title: "Red Cross & St John Ambulance Course",
-        description: "Completed the course with Red Cross and St John Ambulance.",
+        description: "Completed a course with Red Cross and St John Ambulance.",
         date: "2013",
       },
       {
         icon: "academic",
         title: "Diploma Topper — Information Technology",
-        description: "Earned the Diploma Topper Award in Information Technology, my branch, in recognition of my academic performance and dedication.",
+        description: "Received the Diploma Topper award in Information Technology.",
         date: "2019",
       },
       {
         icon: "cycle",
         title: "First Position — Cycle Race",
-        description: "Secured First Position in a cycle race during college.",
+        description: "Placed first in a college cycle race.",
       },
       {
         icon: "feather",
         title: "Second Position — Poetry Competition",
-        description: "Secured Second Position in a poetry competition during college.",
+        description: "Placed second in a college poetry competition.",
       },
     ],
   },
@@ -126,13 +126,13 @@ const journeyGroups = [
       {
         icon: "feather",
         title: "Creator of the Week",
-        description: "Received this recognition from Sahityanama, Mumbai.",
+        description: "Named Creator of the Week by Sahityanama, Mumbai.",
         date: "2019",
       },
       {
         icon: "award",
         title: "Puneet Sahitya Pushp Samman",
-        description: "Received the Puneet Sahitya Pushp Samman.",
+        description: "Received the Puneet Sahitya Pushp Samman for my literary work.",
         date: "2021",
       },
       {
@@ -198,10 +198,16 @@ function SectionTitle({ kicker, title, highlight, description, headingId }) {
   );
 }
 
-function JourneyItem({ item, showDate = true, showCategory = false }) {
+function JourneyItem({ item, showDate = true, showCategory = false, isPathStep = false }) {
   return (
-    <li className={`journey-entry${item.icon === "award" ? " journey-entry-award" : ""}`}>
-      <span className="journey-entry-icon"><Icon name={item.icon} /></span>
+    <li className={`journey-entry${item.icon === "award" ? " journey-entry-award" : ""}${isPathStep ? " journey-entry-path" : ""}`}>
+      {isPathStep ? (
+        <span className="journey-path-icon" aria-hidden="true">
+          <Icon name={item.icon} />
+        </span>
+      ) : (
+        <span className="journey-entry-icon"><Icon name={item.icon} /></span>
+      )}
       <div>
         {showDate && item.date && <span className="journey-date">{item.date}</span>}
         {showCategory && <span className="journey-category">{item.category}</span>}
@@ -226,9 +232,9 @@ export default function BeyondCodePage() {
         transition={{ duration: reduceMotion ? 0 : 0.6 }}
       >
         <p className="eyebrow"><span className="status-dot" /> PERSONAL &amp; PROFESSIONAL JOURNEY</p>
-        <h1>Beyond Code – My Journey, Achievements &amp; Passion</h1>
+        <h1>Work, recognition &amp;<br /><span className="gradient-text">life beyond code.</span></h1>
         <p className="beyond-intro-copy">
-          The learning, recognition and creativity that shape me beyond software development.
+          Work milestones, college achievements and writing from outside my software career.
         </p>
       </motion.header>
 
@@ -237,7 +243,7 @@ export default function BeyondCodePage() {
           kicker="MILESTONES & TIMELINE"
           title="My Journey"
           highlight="in moments"
-          description="A complete chronological view of the experiences, recognition and achievements that have shaped my journey."
+          description="Awards, events and milestones in chronological order."
           headingId="journey-heading"
         />
         <div className="journey-years">
@@ -272,16 +278,15 @@ export default function BeyondCodePage() {
                       <p className="beyond-card-kicker">SINGSYS · BEST EMPLOYEE OF THE YEAR 2026</p>
                       <h4>A Milestone of Gratitude, Dedication &amp; Growth</h4>
                       <p>
-                        Every achievement is a result of blessings, guidance, dedication, and the support
-                        of those who believe in us. By the grace of God and the blessings of my parents,
-                        I am truly humbled and honoured to receive the <strong>Best Employee of the Year 2026</strong>
-                        award at Singsys, presented by CEO <strong>Mr. Sri Narayan Shukla</strong>.
+                        Every achievement is a result of blessings, guidance, dedication, and the support of those who believe in us.
+                        By the grace of God and the blessings of my parents, I am truly humbled and honoured to receive the
+                        <strong> Best Employee of the Year 2026</strong> award at Singsys, presented by CEO
+                        <strong> Mr. Sri Narayan Shukla</strong>.
                       </p>
                       <p>
-                        This recognition is not just a personal milestone but a reminder to stay grounded,
-                        keep learning, work with sincerity, and continue contributing positively. My heartfelt
-                        gratitude to my parents, my mentors, the leadership, and the entire Singsys team for
-                        being part of this journey.
+                        This recognition is not just a personal milestone but a reminder to stay grounded, keep learning, work with
+                        sincerity, and continue contributing positively. My heartfelt gratitude to my parents, my mentors, the
+                        leadership, and the entire Singsys team for being part of this journey.
                       </p>
                       <div className="award-meta">
                         <span><small>Presented By</small><strong>CEO, Singsys – Mr. Sri Narayan Shukla</strong></span>
@@ -316,23 +321,23 @@ export default function BeyondCodePage() {
         </div>
       </section>
 
-      <section className="beyond-section journey-section" aria-labelledby="journey-heading">
+      <section className="beyond-section journey-section" aria-labelledby="journey-category-heading">
         <SectionTitle
-          kicker="MILESTONES & TIMELINE"
+          kicker="THREE AREAS OF MY JOURNEY"
           title="My Journey"
           highlight="by category."
-          description="Explore my professional, academic and literary milestones, thoughtfully arranged by year."
+          description="Professional work, academic milestones and literary achievements, listed in year order."
           headingId="journey-category-heading"
         />
         <div className="journey-groups">
           {journeyGroups.map((group, groupIndex) => (
             <RevealCard className="journey-group" index={groupIndex} key={group.name}>
               <h3>{group.name}</h3>
-              <ul className="journey-group-items">
+              <ol className="journey-group-items">
                 {group.items.map((item) => (
-                  <JourneyItem item={item} key={item.title} />
+                  <JourneyItem item={item} isPathStep key={item.title} />
                 ))}
-              </ul>
+              </ol>
             </RevealCard>
           ))}
         </div>

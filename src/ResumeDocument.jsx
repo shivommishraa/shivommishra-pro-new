@@ -39,23 +39,27 @@ const projects = [
 const education = [
   { qualification: "Master of Technology (M.Tech)", field: "Computer Science and Engineering" },
   { qualification: "Bachelor of Technology (B.Tech)", field: "Computer Science and Engineering" },
-  { qualification: "Diploma in Information Technology", field: "Topper award during diploma studies (2019)" },
+  { qualification: "Diploma in Information Technology", field: "Information Technology" },
 ];
 
 const achievements = [
-  "Best Developer Award — working organization, 2024.",
-  "Leadership Development Training — completed at IIM Lucknow, 2025.",
-  "Creator of the Week — Sahityanama Magazine, Mumbai, 2019.",
-  "Puneet Sahitya Pushp Samman, 2021 — poetry published in Sahityanama Magazine and other reputed magazines across India.",
-  "Meet Magento Mumbai (2023) and Meet Magento Ahmedabad (2024) — community events attended.",
+  "Best Employee of the Year — Singsys, 2026; presented by CEO Sri Narayan Shukla.",
+  "Leadership Development Training — IIM Lucknow, 2025.",
+  "Best Developer Award — 2024.",
+  "Meet Magento Ahmedabad (2024) and Mumbai (2023).",
+  "Tanmay Award — 2022.",
+  "Puneet Sahitya Pushp Samman — 2021.",
+  "Diploma Topper — Information Technology, 2019.",
+  "Creator of the Week — Sahityanama, Mumbai, 2019.",
+  "Red Cross & St John Ambulance course — 2013.",
 ];
 
 const responsibilities = [
-  "Lead technical delivery for e-commerce and web application projects across Magento, Laravel and PHP.",
-  "Own technical decisions and solution approach, from requirement analysis through release.",
-  "Set development standards, code review and quality practices for the team.",
-  "Mentor developers and coordinate day-to-day execution with stakeholders.",
-  "Plan work, clear blockers and keep releases predictable for client projects.",
+  "Plan and oversee technical delivery for Magento, Laravel and PHP projects.",
+  "Review requirements and agree on the implementation approach.",
+  "Set coding standards and review changes before release.",
+  "Support developers with technical guidance and day-to-day decisions.",
+  "Coordinate priorities and release plans with stakeholders.",
 ];
 
 export default function ResumeDocument() {
@@ -78,11 +82,10 @@ export default function ResumeDocument() {
       <section className="rs-section">
         <h2>Profile</h2>
         <p>
-          Technical Leader with a background across web development and software
-          engineering, focused on e-commerce and web applications. Leads delivery
-          of Magento, Laravel, CodeIgniter and mobile application projects — from
-          requirement and technical approach to release and support. Career
-          progressed from Trainee Web Developer to Technical Leader.
+          Technical Leader with hands-on experience in e-commerce and web
+          applications. I began as a Trainee Web Developer and progressed through
+          web development and software engineering roles. I work with Magento,
+          Laravel, CodeIgniter, PHP and mobile platforms, and lead technical delivery.
         </p>
       </section>
 

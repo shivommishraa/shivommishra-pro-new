@@ -5,46 +5,41 @@ export const projects = [
   {
     name: "Hoya Contact Lenses",
     url: "https://hoyacontactlenses.com/",
-    description: "E-commerce platform implementation.",
-    contribution: "Frontend · Order & payment · Admin panel",
+    description: "Online store for contact lenses.",
     technologies: ["Magento"],
     categories: ["E-commerce", "Magento"],
   },
   {
     name: "Astalift Magento Portal",
     url: "https://astalift.com.sg/",
-    description: "E-commerce platform implementation.",
-    contribution: "Frontend · Order & payment · Admin panel",
+    description: "Magento e-commerce site for ASTALIFT.",
     technologies: ["Magento"],
     categories: ["E-commerce", "Magento"],
   },
   {
     name: "TNS",
     url: "https://tns.com.sg/",
-    description: "E-commerce platform implementation.",
-    contribution: "Frontend · Order & payment · Admin panel",
+    description: "TNS online store.",
     technologies: [],
     categories: ["E-commerce"],
   },
   {
     name: "Beauty Garage",
     url: "https://www.beautygarage.sg/",
-    description: "E-commerce platform implementation.",
-    contribution: "Frontend · Order & payment · Admin panel",
+    description: "Online store for beauty products.",
     technologies: [],
     categories: ["E-commerce"],
   },
   {
     name: "Cheefatt",
     url: "https://www.cheefatt.com/",
-    description: "E-commerce platform implementation.",
-    contribution: "Frontend · Order & payment · Admin panel",
+    description: "Chee Fatt online store.",
     technologies: [],
     categories: ["E-commerce"],
   },
   {
     name: "Gulfnet",
-    description: "Magento administration and Android application project.",
+    description: "Magento administration and an Android application.",
     contribution: "Magento admin panel · Android application",
     technologies: ["Magento", "Android"],
     categories: ["Magento", "Mobile Applications"],
@@ -52,30 +47,27 @@ export const projects = [
   {
     name: "Idemco",
     url: "https://www.idemcosb.com.my/",
-    description: "E-commerce platform implementation.",
-    contribution: "Frontend · Order & payment · Admin panel",
+    description: "Idemco online store.",
     technologies: [],
     categories: ["E-commerce"],
   },
   {
     name: "Career Alfa",
     url: "https://careeralfa.com/",
-    description: "E-commerce platform implementation.",
-    contribution: "Frontend · Order & payment · Admin panel",
+    description: "CodeIgniter e-commerce website.",
     technologies: ["CodeIgniter"],
     categories: ["E-commerce", "CodeIgniter"],
   },
   {
     name: "SSG MART",
     url: "https://ssghypermart.com/",
-    description: "E-commerce platform implementation.",
-    contribution: "Frontend · Order & payment · Admin panel",
+    description: "Laravel e-commerce store.",
     technologies: ["Laravel"],
     categories: ["E-commerce", "Laravel"],
   },
   {
     name: "Burney Mobile Application",
-    description: "Mobile application project.",
+    description: "Cross-platform mobile application.",
     contribution: "Flutter mobile application development",
     technologies: ["Flutter"],
     categories: ["Mobile Applications"],
@@ -83,7 +75,7 @@ export const projects = [
   {
     name: "Maa Durga Sewa Samiti",
     url: "https://www.maadurgasewasamiti.in/",
-    description: "Website and donation management implementation.",
+    description: "Website with donation management.",
     contribution: "Website · Frontend · Donation/payment · Admin management",
     technologies: ["Laravel"],
     categories: ["Laravel"],
@@ -263,10 +255,12 @@ function ProjectCard({ project, index, reduceMotion }) {
       </p>
       <h3>{project.name}</h3>
       <p className="showcase-description">{project.description}</p>
-      <div className="showcase-contribution">
-        <span>Contribution</span>
-        <p>{project.contribution}</p>
-      </div>
+      {project.contribution && (
+        <div className="showcase-contribution">
+          <span>Contribution</span>
+          <p>{project.contribution}</p>
+        </div>
+      )}
       {project.technologies.length > 0 && (
         <div className="showcase-tags" aria-label="Technologies">
           {project.technologies.map((technology) => (
@@ -299,10 +293,10 @@ function FujifilmCountryCard({ country, variants, index, reduceMotion }) {
       </div>
       <p className="showcase-card-category">International corporate website</p>
       <h3>{country}</h3>
-      <p className="showcase-description">Fujifilm {country} website implementation.</p>
+      <p className="showcase-description">Regional Fujifilm website for the {country} market.</p>
       <div className="showcase-contribution">
         <span>Contribution</span>
-        <p>International corporate website implementation.</p>
+        <p>Country-specific website and language versions.</p>
         {variants.length > 1 && <span className="fujifilm-language-label">Language versions</span>}
         <div className="fujifilm-links">
           {variants.map((variant) => (
@@ -373,8 +367,7 @@ export default function ProjectsPage() {
           <span className="gradient-text">Experience</span>
         </h1>
         <p className="projects-subtitle">
-          Explore my journey through e-commerce platforms, enterprise web solutions,
-          international corporate websites and mobile applications.
+          E-commerce, web and mobile projects, alongside Fujifilm websites for regional markets.
         </p>
       </motion.div>
 
