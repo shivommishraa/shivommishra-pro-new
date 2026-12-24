@@ -104,8 +104,8 @@ const journeyGroups = [
       },
       {
         icon: "academic",
-        title: "Topper",
-        description: "Achieved the Topper Award during Diploma studies.",
+        title: "Diploma Topper — Information Technology",
+        description: "Earned the Diploma Topper Award in Information Technology, my branch, in recognition of my academic performance and dedication.",
         date: "2019",
       },
       {
@@ -143,15 +143,6 @@ const journeyGroups = [
     ],
   },
 ];
-
-const journeyItems = journeyGroups
-  .flatMap((group) => group.items.map((item) => ({ ...item, category: group.name })))
-  .sort((first, second) => {
-    const firstYear = Number(first.date) || Number.MAX_SAFE_INTEGER;
-    const secondYear = Number(second.date) || Number.MAX_SAFE_INTEGER;
-    return firstYear - secondYear || first.title.localeCompare(second.title);
-  });
-const undatedMilestonesKey = "Other milestones";
 
 function Icon({ name, className = "" }) {
   return (
@@ -203,7 +194,7 @@ function JourneyItem({ item }) {
     <li className={`journey-entry${item.icon === "award" ? " journey-entry-award" : ""}`}>
       <span className="journey-entry-icon"><Icon name={item.icon} /></span>
       <div>
-        <span className="journey-category">{item.category}</span>
+        {item.date && <span className="journey-date">{item.date}</span>}
         <h4>{item.title}</h4>
         <p>{item.description}</p>
       </div>
@@ -214,7 +205,6 @@ function JourneyItem({ item }) {
 
 export default function BeyondCodePage() {
   const reduceMotion = useReducedMotion();
-  const journeyYears = [...new Set(journeyItems.map((item) => item.date || undatedMilestonesKey))];
 
   return (
     <div className="inner-page section-wrap beyond-page">
@@ -231,76 +221,6 @@ export default function BeyondCodePage() {
         </p>
       </motion.header>
 
-      <section className="beyond-section journey-section" aria-labelledby="journey-heading">
-        <SectionTitle
-          kicker="MILESTONES & TIMELINE"
-          title="My Journey"
-          highlight="in moments"
-          description="A complete chronological record of the experiences, recognition and achievements that have shaped my journey."
-          headingId="journey-heading"
-        />
-        <div className="journey-years">
-          {journeyYears.map((year, yearIndex) => {
-            const items = journeyItems.filter((item) => (item.date || undatedMilestonesKey) === year);
-            const featuredAward = year === "2026"
-              ? items.find((item) => item.title === "Best Employee of the Year")
-              : null;
-
-            return (
-              <RevealCard className={`journey-year-card${featuredAward ? " journey-year-featured" : ""}`} index={yearIndex} key={year}>
-                <div className="journey-year-heading">
-                  <span>{year === undatedMilestonesKey ? "ALSO PART OF MY JOURNEY" : "MILESTONE YEAR"}</span>
-                  <h3>{year === undatedMilestonesKey ? "Highlights" : year}</h3>
-                </div>
-                {featuredAward && (
-                  <article className="employee-award-card">
-                    <div className="employee-award-photo">
-                      <img
-                        src="/images/best-employee-award-2026.png"
-                        alt="Best Employee of the Year 2026 award trophy presented by Singsys"
-                      />
-                      <span className="award-photo-label">Singsys · 2026</span>
-                      <div className="award-presentation-badge">
-                        <img
-                          src="/images/best-employee-presentation-2026.png"
-                          alt="Singsys award presentation ceremony"
-                        />
-                      </div>
-                    </div>
-                    <div className="employee-award-copy">
-                      <p className="beyond-card-kicker">SINGSYS · BEST EMPLOYEE OF THE YEAR 2026</p>
-                      <h4>A Milestone of Gratitude, Dedication &amp; Growth</h4>
-                      <p>
-                        Every achievement is a result of blessings, guidance, dedication, and the support
-                        of those who believe in us. By the grace of God and the blessings of my parents,
-                        I am truly humbled and honoured to receive the <strong>Best Employee of the Year 2026</strong>
-                        award at Singsys, presented by CEO <strong>Mr. Sri Narayan Shukla</strong>.
-                      </p>
-                      <p>
-                        This recognition is not just a personal milestone but a reminder to stay grounded,
-                        keep learning, work with sincerity, and continue contributing positively. My heartfelt
-                        gratitude to my parents, my mentors, the leadership, and the entire Singsys team for
-                        being part of this journey.
-                      </p>
-                      <div className="award-meta">
-                        <span><small>Presented By</small><strong>CEO, Singsys – Mr. Sri Narayan Shukla</strong></span>
-                        <span><small>Award Recipient</small><strong>Shiv Om Mishra</strong></span>
-                        <span><small>Date</small><strong>15 December 2026</strong></span>
-                      </div>
-                    </div>
-                  </article>
-                )}
-                <ul className="journey-year-items">
-                  {items
-                    .filter((item) => item !== featuredAward)
-                    .map((item) => <JourneyItem item={item} key={item.title} />)}
-                </ul>
-              </RevealCard>
-            );
-          })}
-        </div>
-      </section>
-
       <section className="beyond-section literary-section" aria-labelledby="literary-heading">
         <div className="literary-panel">
           <div className="literary-heading-row">
@@ -313,6 +233,69 @@ export default function BeyondCodePage() {
           <blockquote className="devanagari-quote" lang="hi">
             ईश्वर ने मुझे एक विशेष उपहार दिया है—शब्दों के माध्यम से अपनी भावनाओं को व्यक्त करने की कला। तकनीक मेरी आजीविका और पहचान का हिस्सा है, लेकिन कविता मेरे हृदय की अभिव्यक्ति है। जब भी अवसर मिलता है, मैं अपनी कविताओं के माध्यम से भावनाओं, विचारों और जीवन के अनुभवों को शब्दों में पिरोने का प्रयास करता हूँ।
           </blockquote>
+        </div>
+      </section>
+
+      <section className="beyond-section journey-section" aria-labelledby="journey-heading">
+        <SectionTitle
+          kicker="MILESTONES & TIMELINE"
+          title="My Journey"
+          highlight="in moments"
+          description="Explore my professional, academic and literary milestones, thoughtfully arranged by year."
+          headingId="journey-heading"
+        />
+        <div className="journey-groups">
+          {journeyGroups.map((group, groupIndex) => (
+            <RevealCard className="journey-group" index={groupIndex} key={group.name}>
+              <h3>{group.name}</h3>
+              <ul className="journey-group-items">
+                {group.items.map((item) => (
+                  item.title === "Best Employee of the Year" ? (
+                    <li className="journey-featured-entry" key={item.title}>
+                      <div className="journey-date journey-featured-date">2026</div>
+                      <article className="employee-award-card journey-featured-award">
+                        <div className="employee-award-photo">
+                          <img
+                            src="/images/best-employee-award-2026.png"
+                            alt="Best Employee of the Year 2026 award trophy presented by Singsys"
+                          />
+                          <span className="award-photo-label">Singsys · 2026</span>
+                          <div className="award-presentation-badge">
+                            <img
+                              src="/images/best-employee-presentation-2026.png"
+                              alt="Singsys award presentation ceremony"
+                            />
+                          </div>
+                        </div>
+                        <div className="employee-award-copy">
+                          <p className="beyond-card-kicker">SINGSYS · BEST EMPLOYEE OF THE YEAR 2026</p>
+                          <h4>A Milestone of Gratitude, Dedication &amp; Growth</h4>
+                          <p>
+                            Every achievement is a result of blessings, guidance, dedication, and the support
+                            of those who believe in us. By the grace of God and the blessings of my parents,
+                            I am truly humbled and honoured to receive the <strong>Best Employee of the Year 2026</strong>
+                            award at Singsys, presented by CEO <strong>Mr. Sri Narayan Shukla</strong>.
+                          </p>
+                          <p>
+                            This recognition is not just a personal milestone but a reminder to stay grounded,
+                            keep learning, work with sincerity, and continue contributing positively. My heartfelt
+                            gratitude to my parents, my mentors, the leadership, and the entire Singsys team for
+                            being part of this journey.
+                          </p>
+                          <div className="award-meta">
+                            <span><small>Presented By</small><strong>CEO, Singsys – Mr. Sri Narayan Shukla</strong></span>
+                            <span><small>Date</small><strong>15 December 2026</strong></span>
+                          </div>
+                        </div>
+                      </article>
+                    </li>
+                  ) : (
+                    <JourneyItem item={item} key={item.title} />
+                  )
+                ))}
+              </ul>
+            </RevealCard>
+          ))}
         </div>
       </section>
     </div>
