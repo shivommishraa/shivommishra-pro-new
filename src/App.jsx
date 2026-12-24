@@ -87,6 +87,7 @@ const spotlightSelector = [
   ".showcase-card",
   ".beyond-card",
   ".education-card",
+  ".journey-year-card",
   ".journey-group",
   ".project-note",
   ".glass-code",

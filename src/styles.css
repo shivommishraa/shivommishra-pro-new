@@ -523,14 +523,20 @@ h1, h2, h3, p { margin-top: 0; }
 .beyond-card-foot { display: inline-block; margin-top: 17px; padding-top: 12px; border-top: 1px solid #ffffff13; color: #b7c5d8; font-size: 9px; letter-spacing: 0.5px; }
 .beyond-media-note { display: flex; align-items: center; gap: 9px; margin: 17px 0 0; color: #8795aa; font-size: 10px; }
 .beyond-media-note svg { width: 16px; height: 16px; color: #b28bff; }
+.journey-years { display: grid; gap: 15px; }
+.journey-year-card { padding: 22px 25px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(145deg, #111b2bf2, #0b1220ed); box-shadow: 0 14px 34px #0002; }
+.journey-year-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 17px; padding-bottom: 13px; border-bottom: 1px solid #ffffff12; }
+.journey-year-heading span { color: #aab8ca; font-size: 8px; font-weight: 700; letter-spacing: 1.2px; }
+.journey-year-heading h3 { display: grid; min-width: 72px; min-height: 38px; place-items: center; margin: 0; padding: 0 13px; border: 1px solid #f0c96755; border-radius: 11px; background: linear-gradient(145deg, #f0c96718, #f0c96708); color: #f6d77f; font: 700 19px var(--display); letter-spacing: -0.5px; }
+.journey-year-featured { border-color: #e0c27655; background: radial-gradient(ellipse at 100% 0, #b6923c14, transparent 42%), linear-gradient(145deg, #141b2a, #0b1220e8); }
+.journey-year-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin: 0; padding: 0; list-style: none; }
+.journey-category { display: block; margin: 0 0 5px; color: #a4b3c8; font-size: 8px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase; }
 .journey-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 15px; }
 .journey-group { min-width: 0; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(145deg, #121d30f2, #0b1220ed); box-shadow: 0 16px 38px #0003; }
 .journey-group > h3 { display: flex; align-items: center; gap: 11px; margin: 0 0 19px; padding-bottom: 15px; border-bottom: 1px solid #ffffff14; color: #f0f4fb; font: 600 17px var(--display); }
 .journey-group > h3::before { width: 4px; height: 19px; flex: 0 0 4px; border-radius: 3px; background: linear-gradient(var(--green), #9a63ff); content: ""; }
 .journey-group-items { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
-.journey-featured-entry { min-width: 0; }
 .journey-date { display: inline-grid; min-width: 48px; min-height: 25px; place-items: center; margin-bottom: 7px; padding: 0 8px; border: 1px solid #f0c96750; border-radius: 999px; background: #f0c9670d; color: #f0cf77; font: 700 9px var(--display); letter-spacing: 0.4px; }
-.journey-featured-date { margin: 0 0 9px 2px; }
 .journey-entry { position: relative; display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: start; gap: 14px; min-width: 0; padding: 15px 17px; border: 1px solid #ffffff12; border-radius: 13px; background: linear-gradient(100deg, #ffffff07, #ffffff03); transition: transform 0.25s, border-color 0.25s, background 0.25s; }
 .journey-entry:hover { transform: translateX(3px); border-color: #ffffff24; background: #ffffff09; }
 .journey-entry-icon { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid #5dff7740; border-radius: 13px; background: linear-gradient(145deg, #5dff7718, #5dff7708); color: var(--green); }
@@ -576,6 +582,7 @@ h1, h2, h3, p { margin-top: 0; }
 @media (max-width: 900px) {
   .beyond-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .journey-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .journey-year-items { grid-template-columns: 1fr; }
   .employee-award-card { grid-template-columns: minmax(220px, 0.8fr) 1.2fr; }
   .employee-award-copy { padding: 28px; }
 }
@@ -589,6 +596,8 @@ h1, h2, h3, p { margin-top: 0; }
   .beyond-section-title h2 { font-size: 27px; }
   .beyond-card-grid { grid-template-columns: 1fr; }
   .beyond-card { min-height: 0; padding: 21px; }
+  .journey-year-card { padding: 18px; }
+  .journey-year-items { grid-template-columns: 1fr; }
   .journey-groups { grid-template-columns: 1fr; }
   .journey-group { padding: 19px; }
   .journey-award-label { top: 13px; right: 12px; }
@@ -776,8 +785,8 @@ html { scrollbar-color: #2a3a52 var(--bg); scrollbar-width: thin; }
 .stat small { display: block; margin-top: 4px; color: #7d8ca3; font-size: 10px; }
 
 /* Cursor-tracking glow on cards */
-.skill-card, .project-card, .showcase-card, .beyond-card, .education-card, .journey-group, .project-note, .glass-code { position: relative; }
-.skill-card::after, .project-card::after, .showcase-card::after, .beyond-card::after, .education-card::after, .journey-group::after, .project-note::after, .glass-code::after {
+.skill-card, .project-card, .showcase-card, .beyond-card, .education-card, .journey-year-card, .journey-group, .project-note, .glass-code { position: relative; }
+.skill-card::after, .project-card::after, .showcase-card::after, .beyond-card::after, .education-card::after, .journey-year-card::after, .journey-group::after, .project-note::after, .glass-code::after {
   position: absolute;
   z-index: 1;
   inset: 0;
@@ -789,7 +798,7 @@ html { scrollbar-color: #2a3a52 var(--bg); scrollbar-width: thin; }
   transition: opacity 0.35s;
 }
 .skill-card:hover::after, .project-card:hover::after, .showcase-card:hover::after, .beyond-card:hover::after,
-.education-card:hover::after, .journey-group:hover::after, .project-note:hover::after, .glass-code:hover::after { opacity: 1; }
+.education-card:hover::after, .journey-year-card:hover::after, .journey-group:hover::after, .project-note:hover::after, .glass-code:hover::after { opacity: 1; }
 
 /* Button light sweep */
 .button { position: relative; overflow: hidden; }
@@ -898,6 +907,8 @@ html { scrollbar-color: #2a3a52 var(--bg); scrollbar-width: thin; }
 .beyond-card:hover .beyond-icon { transform: translateY(-2px) scale(1.05); border-color: #5dff7766; }
 .journey-group { transition: border-color 0.3s, box-shadow 0.3s; }
 .journey-group:hover { border-color: #5dff7740; box-shadow: 0 20px 44px #0004; }
+.journey-year-card { transition: border-color 0.3s, box-shadow 0.3s; }
+.journey-year-card:hover { border-color: #5dff7740; box-shadow: 0 20px 44px #0004; }
 .journey-entry { border-radius: 13px; transition: border-color 0.25s, background 0.25s; }
 .journey-entry:hover { border-color: #5dff7738; background: #ffffff09; }
 .timeline-dot::after {
