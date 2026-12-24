@@ -88,7 +88,7 @@ const journeyGroups = [
       {
         icon: "award",
         title: "Best Employee of the Year",
-        description: "Named Singsys Best Employee of the Year; the award was presented by CEO Sri Narayan Shukla.",
+        description: "Humbled to be recognized as Singsys’ Employee of the Year, with the award graciously presented by our respected CEO, Mr. Sri Narayan Shukla Ji.",
         date: "2026",
       },
     ],
@@ -280,8 +280,8 @@ export default function BeyondCodePage() {
                       <p>
                         Every achievement is a result of blessings, guidance, dedication, and the support of those who believe in us.
                         By the grace of God and the blessings of my parents, I am truly humbled and honoured to receive the
-                        <strong> Best Employee of the Year 2026</strong> award at Singsys, presented by CEO
-                        <strong> Mr. Sri Narayan Shukla</strong>.
+                        <strong> Best Employee of the Year 2026</strong> award at Singsys, presented by our respected CEO,
+                        <strong> Mr. Sri Narayan Shukla Ji</strong>.
                       </p>
                       <p>
                         This recognition is not just a personal milestone but a reminder to stay grounded, keep learning, work with
@@ -289,7 +289,7 @@ export default function BeyondCodePage() {
                         leadership, and the entire Singsys team for being part of this journey.
                       </p>
                       <div className="award-meta">
-                        <span><small>Presented By</small><strong>CEO, Singsys – Mr. Sri Narayan Shukla</strong></span>
+                        <span><small>Presented By</small><strong>Respected Mr. Sri Narayan Shukla Ji</strong></span>
                         <span><small>Date</small><strong>15 December 2026</strong></span>
                       </div>
                     </div>

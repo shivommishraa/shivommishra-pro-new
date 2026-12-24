@@ -43,7 +43,7 @@ const education = [
 ];
 
 const achievements = [
-  "Best Employee of the Year — Singsys, 2026; presented by CEO Sri Narayan Shukla.",
+  "Best Employee of the Year — Singsys, 2026; presented by our respected CEO, Mr. Sri Narayan Shukla Ji.",
   "Leadership Development Training — IIM Lucknow, 2025.",
   "Best Developer Award — 2024.",
   "Meet Magento Ahmedabad (2024) and Mumbai (2023).",
