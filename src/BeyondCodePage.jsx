@@ -151,6 +151,7 @@ const journeyItems = journeyGroups
     const secondYear = Number(second.date) || Number.MAX_SAFE_INTEGER;
     return firstYear - secondYear || first.title.localeCompare(second.title);
   });
+const undatedMilestonesKey = "Other milestones";
 
 function Icon({ name, className = "" }) {
   return (
@@ -199,20 +200,21 @@ function SectionTitle({ kicker, title, highlight, description, headingId }) {
 
 function JourneyItem({ item }) {
   return (
-    <li className="journey-entry">
+    <li className={`journey-entry${item.icon === "award" ? " journey-entry-award" : ""}`}>
       <span className="journey-entry-icon"><Icon name={item.icon} /></span>
       <div>
         <span className="journey-category">{item.category}</span>
         <h4>{item.title}</h4>
         <p>{item.description}</p>
       </div>
+      {item.icon === "award" && <span className="journey-award-label">Recognition</span>}
     </li>
   );
 }
 
 export default function BeyondCodePage() {
   const reduceMotion = useReducedMotion();
-  const journeyYears = [...new Set(journeyItems.map((item) => item.date || "Year not specified"))];
+  const journeyYears = [...new Set(journeyItems.map((item) => item.date || undatedMilestonesKey))];
 
   return (
     <div className="inner-page section-wrap beyond-page">
@@ -234,12 +236,12 @@ export default function BeyondCodePage() {
           kicker="MILESTONES & TIMELINE"
           title="My Journey"
           highlight="in moments"
-          description="A clear, year-by-year look at the experiences, recognition and achievements that have shaped my journey."
+          description="A complete chronological record of the experiences, recognition and achievements that have shaped my journey."
           headingId="journey-heading"
         />
         <div className="journey-years">
           {journeyYears.map((year, yearIndex) => {
-            const items = journeyItems.filter((item) => (item.date || "Year not specified") === year);
+            const items = journeyItems.filter((item) => (item.date || undatedMilestonesKey) === year);
             const featuredAward = year === "2026"
               ? items.find((item) => item.title === "Best Employee of the Year")
               : null;
@@ -247,8 +249,8 @@ export default function BeyondCodePage() {
             return (
               <RevealCard className={`journey-year-card${featuredAward ? " journey-year-featured" : ""}`} index={yearIndex} key={year}>
                 <div className="journey-year-heading">
-                  <span>{year === "Year not specified" ? "ADDITIONAL MOMENTS" : "MILESTONE YEAR"}</span>
-                  <h3>{year}</h3>
+                  <span>{year === undatedMilestonesKey ? "ALSO PART OF MY JOURNEY" : "MILESTONE YEAR"}</span>
+                  <h3>{year === undatedMilestonesKey ? "Highlights" : year}</h3>
                 </div>
                 {featuredAward && (
                   <article className="employee-award-card">
